@@ -1,0 +1,104 @@
+import pandas as pd
+import numpy as np
+import matplotlib as plt
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+df=pd.read_csv("/home/student/Desktop/3018/glass.csv")
+df
+
+df.isnull().sum()
+
+df.shape
+
+df.mean()
+
+df.median()
+
+df.mode().iloc[0]
+
+df.describe()
+
+print("Max Values=")
+max=df.max()
+max
+
+print("Min Values=")
+min=df.min()
+min
+
+df1=df.drop(["Type"],axis =1)
+df1
+
+for column in df1:
+    df1= (df1 - df1.min()) / (df1.max() - df1.min())
+df1
+
+df2=df.drop(["RI","Na","Mg","Al","Si","K","Ca","Ba","Fe"],axis =1)
+df2
+
+df= pd.concat([df1, df2], axis=1)
+df
+
+X = np.array(df.drop("Type", axis=1))  
+y = np.array(df["Type"])       
+
+X
+
+y
+
+X_train,X_test,y_train,y_test=train_test_split(X, y, test_size=0.2, random_state=42)
+
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+
+y_pred = knn.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+
+
+
+
+
+
+
+print("Enter the following values:")
+
+RI = float(input("RI: "))
+Na = float(input("Na: "))
+Mg = float(input("Mg: "))
+Al = float(input("Al: "))
+Si = float(input("Si: "))
+K  = float(input("K: "))
+Ca = float(input("Ca: "))
+Ba = float(input("Ba: "))
+Fe = float(input("Fe: "))
+
+user_data = [[RI, Na, Mg, Al, Si, K, Ca, Ba, Fe]]
+
+prediction = knn.predict(user_data)
+pred = prediction[0]  
+
+
+if pred == 1:
+    print("It is Building Windows (Float Processed)")
+elif pred == 2:
+    print("It is used for Building Windows (Non-Float Processed)")
+elif pred == 3:
+    print("It is used for Vehicle Windows (Float Processed)")
+elif pred == 4:
+    print("It is used for Vehicle Windows (Non-Float Processed)")
+elif pred == 5:
+    print("It is used for Containers")
+elif pred == 6:
+    print("It is used for Tableware")
+else:
+    print("It is used for Headlamps")
+
+print("\nPredicted Glass Type:", pred)
+
